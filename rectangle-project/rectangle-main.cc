@@ -31,6 +31,7 @@ public:
     double perimeter();
     bool isSquare();
     friend bool operator ==(Rectangle r1, Rectangle r2);
+    friend ostream & operator <<(ostream &out, Rectangle r);
     
             
 private:
@@ -43,11 +44,13 @@ private:
 
 int main(int argc, char const *argv[]) { 
     Rectangle r1(20, 10);
-    r1.output();
-    cout << endl;
+    cout << r1 << " " << 10 << endl;
+    
     Rectangle r2(20, 10);
     
-    r2.output();
+    cout << r2;
+
+    
     cout << endl;
 
     if (r1 == r2)
@@ -82,8 +85,9 @@ double Rectangle::getLength() const{
 double Rectangle::getWidth() const{        
     return width;
 }
-void Rectangle::output(){
-    cout << "(" << length << "x" << width << ")";
+ostream & operator <<(ostream &out, Rectangle r){
+    out << "(" << r.length << "x" << r.width << ")";
+    return out;
 }
 bool operator ==(Rectangle r1, Rectangle r2){
     if (r1.length == r2.length && 
